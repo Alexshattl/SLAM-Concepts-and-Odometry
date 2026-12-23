@@ -213,15 +213,6 @@ Fusion of prediction and observation Uncertainty: grows in prediction, drops on 
 
 - **Graph-based (pose graph, factor graph):** poses are nodes and measurements are constraints between them. The back-end minimizes the sum of squared residuals Σ‖rᵢ‖²_Σ with Gauss-Newton or Levenberg-Marquardt, using libraries such as g2o, GTSAM or Ceres. This is the dominant modern approach. 
 
-#### Factor graph: variables (poses, landmarks) linked by measurement factors 
-
-
-
-<!-- Start of picture text -->
-loop-closure factor<br>odometry / IMU factors<br>x0 x1 x2 x3 x4<br>observation<br>factors<br>landmark variable<br>pose variable 10 12<br><!-- End of picture text -->
-
-
-
 
 
 ##### **4.4 Loop closure** 
@@ -230,30 +221,11 @@ When the robot recognizes a place it has visited before (with a bag-of-words ima
 
 
 
-<!-- Start of picture text -->
-Why loop closure matters (simulated 10 m square loop)<br>Ground truth Odometry only: drift After loop closure<br>12<br>10<br>8<br>6<br>y [m] 4<br>2<br>0<br>-2 gap 2.4 m<br>-2.5 0.0 2.5 5.0 7.5 10.0 -2.5 0.0 2.5 5.0 7.5 10.0 -2.5 0.0 2.5 5.0 7.5 10.0<br>x[m] ×[m] ×[m]<br><!-- End of picture text -->
-
-
-
-
-
-<!-- Start of picture text -->
-Pose-graph SLAM (nodes = poses, edges = constraints)<br>Before: odometry edges only<br><!-- End of picture text -->
-
-
-
-<!-- Start of picture text -->
-Before: odometry edges only After: loop-closure constraint optimized<br>0<br>5 2<br>6<br>0 6 0<br>0<br>loop edgeviolated 0. all constraintsbalanced<br>8<br>8<br>12<br>0<br>10 9 12<br>10 1<br><!-- End of picture text -->
-
-**Figure 10.** _Pose-graph view of the same idea. Before optimization the loop edge (orange) is violated. After optimization all constraints are balanced and the loop is consistent._ 
-
 ##### **4.5 Local and global optimization** 
 
 Local bundle adjustment or sliding-window optimization keeps the system real-time by refining only recent poses and nearby map elements. Global optimization runs after a loop closure and corrects the entire map. 
 
-Page 10 
 
-SLAM: concepts, odometry, observation and correction 
 
 ## **5. Summary** 
 
@@ -287,6 +259,4 @@ Key points to remember:
 |**Preintegration**|Summarizing many IMU samples between keyframes into one motion factor|
 
 
-
-Page 11 
 
