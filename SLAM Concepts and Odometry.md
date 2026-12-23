@@ -146,11 +146,6 @@ Fusion combines complementary sensors: camera and IMU (visual-inertial), LiDAR a
 
 
 
-<!-- Start of picture text -->
-Qualitative comparison (5 = best) LiDAR<br>Visual<br>robustnessLighting Low cost Fusion<br>Semantic Geometric<br>richness accuracy<br>Scale<br>observability Robustness<br><!-- End of picture text -->
-
-
-
 ## **3. Observation** 
 
 An observation is a sensor measurement of the environment relative to the robot at time t. What is measured depends on the sensor: 
