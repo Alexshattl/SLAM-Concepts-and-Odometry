@@ -172,7 +172,8 @@ The difference between the real measurement and the predicted one is the **innov
 
 <mark>yₜ = zₜ − h( xₜ|ₜ₋₁ , m</mark> ̂ ̂ <mark>)</mark> 
 
-For vision, the residual is the **reprojection error** : the pixel distance between where a 3D landmark projects and where it was actually seen. For LiDAR, it is the distance between matched points or surfaces after alignment. **Data association** is essential here: a wrongly matched observation produces a wrong innovation and can make the filter diverge. 
+For vision, the residual is the **reprojection error** : the pixel distance between where a 3D landmark projects and where it was actually seen. For LiDAR, it is the distance between matched points or surfaces after alignment. 
+**Data association** is essential here: a wrongly matched observation produces a wrong innovation and can make the filter diverge. 
 
 
 
@@ -182,28 +183,17 @@ SLAM alternates between two phases. In the **prediction** (time update), the sta
 
 ##### **4.1 Prediction** 
 
-
-
-<!-- Start of picture text -->
-x̂ₜ|ₜ₋₁ = f( x̂ₜ₋₁ , uₜ )<br>Pₜ|ₜ₋₁ = F · Pₜ₋₁ · Fᵀ + Q<br><!-- End of picture text -->
+x̂ₜ|ₜ₋₁ = f( x̂ₜ₋₁ , uₜ )<br>Pₜ|ₜ₋₁ = F · Pₜ₋₁ · Fᵀ + Q
 
 ##### **4.2 Correction (EKF-SLAM)** 
 
-
-
-<!-- Start of picture text -->
-S = H · Pₜ|ₜ₋₁ · Hᵀ + R              (innovation covariance)<br>K = Pₜ|ₜ₋₁ · Hᵀ · S⁻¹                  (Kalman gain)<br>x̂ₜ = x̂ₜ|ₜ₋₁ + K · y                  (state update)<br>Pₜ = ( I − K · H ) · Pₜ|ₜ₋₁            (covariance update)<br><!-- End of picture text -->
+S = H · Pₜ|ₜ₋₁ · Hᵀ + R              
+(innovation covariance)<br>K = Pₜ|ₜ₋₁ · Hᵀ · S⁻¹                  
+(Kalman gain)<br>x̂ₜ = x̂ₜ|ₜ₋₁ + K · y                  
+(state update)<br>Pₜ = ( I − K · H ) · Pₜ|ₜ₋₁            
+(covariance update)
 
 F and H are the Jacobians of the motion and observation models, and Q is the process noise. The Kalman gain K decides how much to trust the observation compared with the prediction: a precise sensor (small R) gives a large K and a strong correction. 
-
-
-
-
-
-
-
-
-
 
 
 ##### **4.3 Other back-ends** 
