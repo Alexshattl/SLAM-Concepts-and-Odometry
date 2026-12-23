@@ -24,7 +24,7 @@ SLAM estimates the robot trajectory and the map jointly, using only onboard sens
 
 5. Summary 
 
-Page 1 
+
 
 SLAM: concepts, odometry, observation and correction 
 
@@ -36,11 +36,6 @@ SLAM solves a chicken-and-egg problem. To know where the robot is, you need a ma
 
 
 
-<!-- Start of picture text -->
-2<br>1 start<br>0<br>y [m]<br>-1<br>accumulated<br>drift<br>-2<br>-3<br>-4 -2 0 2 4<br>×[m]<br>True trajectory (unknown) Odometry-only estimate (drifts) Landmarks (map)<br><!-- End of picture text -->
-
-**Figure 1.** _The SLAM problem. The true path (green) is unknown. Odometry alone (red dashed) drifts, and its uncertainty ellipses grow. Landmark observations (blue lines) are what constrain the estimate._ 
-
 ##### **1.1 What is estimated** 
 
 - **The robot trajectory** x ₀ … x ₜ : position and orientation over time, in 2D (x, y, θ) or 3D (six degrees of freedom). 
@@ -51,7 +46,7 @@ Probabilistically, full SLAM computes the joint posterior over the whole traject
 
 <mark>P( x₀:ₜ , m | z₁:ₜ , u₁:ₜ )</mark> 
 
-Page 2 
+
 
 SLAM: concepts, odometry, observation and correction 
 
@@ -75,15 +70,6 @@ The **front-end** turns raw sensor data into measurements: feature extraction, s
 
 
 
-<!-- Start of picture text -->
-FRONT-END BACK-END<br>feedback: updated pose<br>Odometry Prediction Correction<br>(scan matching / VO) (motion model) (observation update)<br>Sensors<br>LiDAR · Camera Feature extraction<br>& data association<br>IMU · Wheels<br>Optimization<br>Loop closure<br>constraint Bundle adjustmentEKF  Pose graph /<br>Place recognition<br>Map + Trajectory<br><!-- End of picture text -->
-
-**Figure 2.** _General SLAM pipeline. Odometry feeds the prediction step, observations feed the correction step, and loop closures add constraints that the optimizer uses to refine both map and trajectory._ 
-
-Page 3 
-
-SLAM: concepts, odometry, observation and correction 
-
 ## **2. Types of odometry** 
 
 Odometry is incremental motion estimation: it measures how far the robot moved between two instants. It supplies the prediction of the SLAM front-end. Every odometry method drifts, because small errors add up, and this is exactly why SLAM combines it with mapping and loop closure. The three main families differ in the sensor they use. 
@@ -92,10 +78,7 @@ Odometry is incremental motion estimation: it measures how far the robot moved b
 
 
 
-<!-- Start of picture text -->
-LiDAR SLAM Visual SLAM Sensor fusion<br>Laser scanner (2D/3D) Mono / stereo / RGB-D Camera/LiDAR + IMU (+GNSS)<br>Scan matching: ICP / NDT Features (ORB) or photometric Preintegration + factors<br>Occupancy grid / point cloud Reprojection error Tightly / loosely coupled<br>LOAM, Cartographer ORB-SLAM3, DSO VINS-Mono, LIO-SAM<br><!-- End of picture text -->
 
-**Figure 3.** _The three families of SLAM front-ends and a representative example algorithm for each._ 
 
 ##### **2.1 LiDAR SLAM** 
 
@@ -113,14 +96,7 @@ A LiDAR measures the distance to surfaces by timing laser pulses, producing a 2D
 
 
 
-<!-- Start of picture text -->
-A single 2D LiDAR scan (360°) Resulting occupancy grid<br>7 black = occupied · white = free · grey = unknown<br>6<br>6<br>5 5<br>[m] 4 4<br>y3 3<br>2 2 ▲<br>1 wonhtnhuth n toto<br>1<br>0<br>0<br>0 2 4 6 8 10 0 2 4 6 8 10<br>× [m] × [m]<br><!-- End of picture text -->
-
-**Figure 4.** _Left: one simulated 2D LiDAR scan (red points are the measured wall hits). Right: the occupancy grid built from that scan, where black cells are occupied, white cells are free and grey cells are still unknown._ 
-
-Page 4 
-
-SLAM: concepts, odometry, observation and correction 
+ 
 
 ##### **2.2 Visual SLAM (vSLAM)** 
 
@@ -140,10 +116,7 @@ camera motion from how the image changes between frames.
 
 
 
-<!-- Start of picture text -->
-C 0 e<br><!-- End of picture text -->
 
-**Figure 5.** _Feature tracking between two consecutive frames of a synthetic scene. Red circles are detected keypoints and green lines are their matches. The displacement of the matches is what visual odometry converts into camera motion._ 
 
 ##### **2.3 Multi-sensor and sensor-fusion SLAM** 
 
@@ -157,9 +130,6 @@ Fusion combines complementary sensors: camera and IMU (visual-inertial), LiDAR a
 
 - **Examples:** VINS-Mono, ORB-SLAM3 (visual-inertial), LIO-SAM, LVI-SAM, R3LIVE. 
 
-Page 5 
-
-SLAM: concepts, odometry, observation and correction 
 
 ##### **2.4 Comparison** 
 
@@ -179,11 +149,7 @@ SLAM: concepts, odometry, observation and correction
 <!-- Start of picture text -->
 Qualitative comparison (5 = best) LiDAR<br>Visual<br>robustnessLighting Low cost Fusion<br>Semantic Geometric<br>richness accuracy<br>Scale<br>observability Robustness<br><!-- End of picture text -->
 
-**Figure 6.** _Qualitative comparison of the three families (5 is best). The scores are an editorial summary of typical behaviour, not measured data._ 
 
-Page 6 
-
-SLAM: concepts, odometry, observation and correction 
 
 ## **3. Observation** 
 
@@ -208,9 +174,7 @@ The difference between the real measurement and the predicted one is the **innov
 
 For vision, the residual is the **reprojection error** : the pixel distance between where a 3D landmark projects and where it was actually seen. For LiDAR, it is the distance between matched points or surfaces after alignment. **Data association** is essential here: a wrongly matched observation produces a wrong innovation and can make the filter diverge. 
 
-Page 7 
 
-SLAM: concepts, odometry, observation and correction 
 
 ## **4. Correction and update** 
 
@@ -237,11 +201,11 @@ F and H are the Jacobians of the motion and observation models, and Q is the pro
 <!-- Start of picture text -->
 Fusion of prediction and observation Uncertainty: grows in prediction, drops on update<br>Prediction (prior) Correction with observation<br>0.6 Observation 2.5<br>Correction (posterior)<br>0.5<br>2.0<br>P<br>0.4 posterior is narrower:<br>uncertainty shrinks 1.5<br>0.3<br>1.0<br>0.2<br>pose variance<br>probab i lty density<br>0.1 0.5<br>0.0<br>0.0<br>-2 0 2 4 6 8 0 10 20 30 40<br>position [m] time step<br><!-- End of picture text -->
 
-**Figure 7.** _Left: one-dimensional fusion. The posterior is narrower than both the prediction and the observation. Right: the pose variance grows during prediction and drops at each correction._ 
 
-Page 8 
 
-SLAM: concepts, odometry, observation and correction 
+
+
+
 
 ##### **4.3 Other back-ends** 
 
@@ -256,11 +220,9 @@ SLAM: concepts, odometry, observation and correction
 <!-- Start of picture text -->
 loop-closure factor<br>odometry / IMU factors<br>x0 x1 x2 x3 x4<br>observation<br>factors<br>landmark variable<br>pose variable 10 12<br><!-- End of picture text -->
 
-**Figure 8.** _Factor graph: pose variables (blue) and landmark variables (orange) connected by odometry, observation and loop-closure factors. Optimization finds the values that best satisfy all factors at once._ 
 
-Page 9 
 
-SLAM: concepts, odometry, observation and correction 
+
 
 ##### **4.4 Loop closure** 
 
@@ -271,7 +233,7 @@ When the robot recognizes a place it has visited before (with a bag-of-words ima
 <!-- Start of picture text -->
 Why loop closure matters (simulated 10 m square loop)<br>Ground truth Odometry only: drift After loop closure<br>12<br>10<br>8<br>6<br>y [m] 4<br>2<br>0<br>-2 gap 2.4 m<br>-2.5 0.0 2.5 5.0 7.5 10.0 -2.5 0.0 2.5 5.0 7.5 10.0 -2.5 0.0 2.5 5.0 7.5 10.0<br>x[m] ×[m] ×[m]<br><!-- End of picture text -->
 
-**Figure 9.** _A simulated 10 m square loop. With odometry only, the end point does not return to the start. After the loop-closure correction the trajectory is closed._ 
+
 
 
 
