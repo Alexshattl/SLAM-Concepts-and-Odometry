@@ -2,7 +2,7 @@
 # SLAM-Concepts-and-Odometry
 SLAM: concepts, odometry, observation and correction 
 
-**S I M U L T A N E O U S L O C A L I Z A T I O N A N D M A P P I N G** 
+**SIMULTANEOUS LOCALIZATION AND MAPPING** 
 
 # **SLAM: Concepts, Odometry Types, Observation and Correction** 
 
