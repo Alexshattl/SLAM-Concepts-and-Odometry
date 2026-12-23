@@ -198,8 +198,7 @@ F and H are the Jacobians of the motion and observation models, and Q is the pro
 
 
 
-<!-- Start of picture text -->
-Fusion of prediction and observation Uncertainty: grows in prediction, drops on update<br>Prediction (prior) Correction with observation<br>0.6 Observation 2.5<br>Correction (posterior)<br>0.5<br>2.0<br>P<br>0.4 posterior is narrower:<br>uncertainty shrinks 1.5<br>0.3<br>1.0<br>0.2<br>pose variance<br>probab i lty density<br>0.1 0.5<br>0.0<br>0.0<br>-2 0 2 4 6 8 0 10 20 30 40<br>position [m] time step<br><!-- End of picture text -->
+
 
 
 
